@@ -1,0 +1,159 @@
+{
+  "store_info": [
+    {
+      "id": 1,
+      "name": "Coffee R Us",
+      "description": "The go to store for coffee",
+      "phone_number": "555-5555"
+    }
+  ],
+  "products": [
+    {
+      "id": 0,
+      "description": "Light Roast, smooth and sweet with hints of chocolate",
+      "name": "Colombian Supremo",
+      "origin": "Colombia",
+      "price": 9.99
+    },
+    {
+      "id": 1,
+      "description": "Medium Roast, nutty flavor",
+      "name": "Vanilla bean",
+      "origin": "Colombia",
+      "price": 10.00
+    },
+    {
+      "id": 2,
+      "description": "Dark Roast, Rich flavor",
+      "name": "House Blend",
+      "origin": "Vietnam",
+      "price": 12.00
+    },
+    {
+      "id": 3,
+      "description": "Light Roast, bright and floral with citrus notes",
+      "name": "Yirgacheffe",
+      "origin": "Ethiopia",
+      "price": 14.50
+    },
+    {
+      "id": 4,
+      "description": "Medium Roast, smooth with chocolate and caramel notes",
+      "name": "Santos",
+      "origin": "Brazil",
+      "price": 11.00
+    },
+    {
+      "id": 5,
+      "description": "Dark Roast, bold and smoky with a hint of dark chocolate",
+      "name": "Antigua Dark",
+      "origin": "Guatemala",
+      "price": 12.50
+    },
+    {
+      "id": 6,
+      "description": "Medium-Light Roast, clean and sweet with berry notes",
+      "name": "Kenya AA",
+      "origin": "Kenya",
+      "price": 15.00
+    },
+    {
+      "id": 7,
+      "description": "Medium Roast, earthy and full-bodied with low acidity",
+      "name": "Mandheling",
+      "origin": "Indonesia",
+      "price": 13.50
+    },
+    {
+      "id": 8,
+      "description": "Light Roast, mild and balanced with honey sweetness",
+      "name": "Tarrazu",
+      "origin": "Costa Rica",
+      "price": 13.00
+    },
+    {
+      "id": 9,
+      "description": "Medium Roast, spicy and complex with a heavy body",
+      "name": "Mysore Nuggets",
+      "origin": "India",
+      "price": 12.00
+    },
+    {
+      "id": 10,
+      "description": "Medium Roast, creamy with hints of hazelnut",
+      "name": "Hazelnut Cream",
+      "origin": "Colombia",
+      "price": 11.50
+    },
+    {
+      "id": 11,
+      "description": "Light Roast, delicate and tea-like with floral aroma",
+      "name": "Blue Mountain",
+      "origin": "Jamaica",
+      "price": 24.00
+    },
+    {
+      "id": 12,
+      "description": "Medium Roast, smooth and nutty with a mild sweetness",
+      "name": "Kona",
+      "origin": "Hawaii, USA",
+      "price": 22.00
+    },
+    {
+      "id": 13,
+      "description": "Medium Roast, bright with notes of apple and cocoa",
+      "name": "Volcán Azul",
+      "origin": "Costa Rica",
+      "price": 14.00
+    },
+    {
+      "id": 14,
+      "description": "Medium-Dark Roast, rich and chocolatey with low acidity",
+      "name": "Chiapas",
+      "origin": "Mexico",
+      "price": 11.50
+    },
+    {
+      "id": 15,
+      "description": "Light Roast, sweet and juicy with stone fruit notes",
+      "name": "Rwanda Bourbon",
+      "origin": "Rwanda",
+      "price": 15.50
+    },
+    {
+      "id": 16,
+      "description": "Medium Roast, mellow and nutty with a clean finish",
+      "name": "Tarrazú Reserve",
+      "origin": "Panama",
+      "price": 18.00
+    },
+    {
+      "id": 17,
+      "description": "Medium Roast, balanced with notes of brown sugar and almond",
+      "name": "Huehuetenango",
+      "origin": "Guatemala",
+      "price": 13.00
+    },
+    {
+      "id": 18,
+      "description": "Dark Roast, earthy and bold with a syrupy body",
+      "name": "Sulawesi Toraja",
+      "origin": "Indonesia",
+      "price": 14.50
+    },
+    {
+      "id": 19,
+      "description": "Light Roast, bright and tangy with notes of lemon and tea",
+      "name": "Burundi Kayanza",
+      "origin": "Burundi",
+      "price": 14.00
+    },
+    {
+      "id": 20,
+      "description": "Medium Roast, sweet and smooth with caramel and peach notes",
+      "name": "Yunnan",
+      "origin": "China",
+      "price": 12.50
+    }
+  ]
+}
