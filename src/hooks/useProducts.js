@@ -1,60 +1,66 @@
 import { useState, useEffect } from "react";
 
+const API = "http://localhost:3000/products";
+
 export function useProducts() {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
 
+  async function load() {
+    try {
+      const res = await fetch(API);
+      const data = await res.json();
+      console.log("FETCHED FROM SERVER:", data);
+      setProducts(data);
+    } catch (err) {
+      console.error("FETCH FAILED:", err);
+    } finally {
+      setLoading(false);
+    }
+  }
+
   useEffect(() => {
-    fetch("http://localhost:3000/products")
-      .then((res) => res.json())
-      .then((data) => {
-        setProducts(data);
-        setLoading(false);
-      })
-      .catch(() => {
-        setLoading(false);
-      });
+    load();
   }, []);
 
-  const addProduct = (newProduct) => {
-    return fetch("http://localhost:3000/products", {
+  async function addProduct(product) {
+    const res = await fetch(API, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(newProduct),
-    })
-      .then((res) => res.json())
-      .then((saved) => setProducts([...products, saved]));
-  };
+      body: JSON.stringify(product),
+    });
+    const saved = await res.json();
+    setProducts((prev) => [...prev, saved]);
+  }
 
-  const updatePrice = (id, newPrice) => {
-    return fetch(`http://localhost:3000/products/${id}`, {
+  async function updatePrice(id, newPrice) {
+    const res = await fetch(`${API}/${id}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ price: Number(newPrice) }),
-    })
-      .then((res) => res.json())
-      .then((updated) =>
-        setProducts(products.map((p) => (p.id === id ? updated : p)))
-      );
-  };
+    });
+    const updated = await res.json();
+    setProducts((prev) =>
+      prev.map((p) => (p.id === id ? updated : p))
+    );
+  }
 
-  const updateProduct = (id, updatedFields) => {
-    return fetch(`http://localhost:3000/products/${id}`, {
+  async function updateProduct(id, updatedFields) {
+    const res = await fetch(`${API}/${id}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...updatedFields, price: Number(updatedFields.price) }),
-    })
-      .then((res) => res.json())
-      .then((updated) =>
-        setProducts(products.map((p) => (p.id === id ? updated : p)))
-      );
-  };
+      body: JSON.stringify(updatedFields),
+    });
+    const updated = await res.json();
+    setProducts((prev) =>
+      prev.map((p) => (p.id === id ? updated : p))
+    );
+  }
 
-  const deleteProduct = (id) => {
-    return fetch(`http://localhost:3000/products/${id}`, {
-      method: "DELETE",
-    }).then(() => setProducts(products.filter((p) => p.id !== id)));
-  };
+  async function deleteProduct(id) {
+    await fetch(`${API}/${id}`, { method: "DELETE" });
+    setProducts((prev) => prev.filter((p) => p.id !== id));
+  }
 
   return { products, loading, addProduct, updatePrice, updateProduct, deleteProduct };
 }
