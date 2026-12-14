@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 
-const API = "http://localhost:3000/products";
+const API = "https://project-showcase-app-2.onrender.com/products";
 
 export function useProducts() {
   const [products, setProducts] = useState([]);
