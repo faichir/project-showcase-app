@@ -6,21 +6,26 @@ export function useProducts() {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  async function load() {
-    try {
-      const res = await fetch(API);
-      const data = await res.json();
-      console.log("FETCHED FROM SERVER:", data);
-      setProducts(data);
-    } catch (err) {
-      console.error("FETCH FAILED:", err);
-    } finally {
-      setLoading(false);
-    }
-  }
-
   useEffect(() => {
-    load();
+    let cancelled = false;
+
+    fetch(API)
+      .then((res) => res.json())
+      .then((data) => {
+        if (!cancelled) {
+          console.log("FETCHED FROM SERVER:", data);
+          setProducts(data);
+          setLoading(false);
+        }
+      })
+      .catch((err) => {
+        console.error("FETCH FAILED:", err);
+        if (!cancelled) setLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   async function addProduct(product) {
@@ -62,5 +67,12 @@ export function useProducts() {
     setProducts((prev) => prev.filter((p) => p.id !== id));
   }
 
-  return { products, loading, addProduct, updatePrice, updateProduct, deleteProduct };
+  return {
+    products,
+    loading,
+    addProduct,
+    updatePrice,
+    updateProduct,
+    deleteProduct,
+  };
 }
